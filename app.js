@@ -26,6 +26,24 @@ const FALLBACK_ROWS = [
   { code: '900006', name: '(주)카타이엔에스', level: '상', dsafe: '',    hurdle: '1',  bid: '18000000' },
 ];
 
+// ---------- 화면 테마 ----------
+// 선택한 테마는 이 브라우저에만 기억됩니다 (공동 편집 모드에서도 사람마다 따로).
+const LS_THEME = 'safety.theme';
+const themeSelect = document.getElementById('theme-select');
+
+function applyTheme(name) {
+  if (name) document.documentElement.dataset.theme = name;
+  else delete document.documentElement.dataset.theme;
+}
+
+try { themeSelect.value = localStorage.getItem(LS_THEME) || ''; } catch (e) { /* 저장소 사용 불가 */ }
+if (![...themeSelect.options].some(o => o.value === themeSelect.value)) themeSelect.value = '';
+applyTheme(themeSelect.value);
+themeSelect.addEventListener('change', () => {
+  applyTheme(themeSelect.value);
+  try { localStorage.setItem(LS_THEME, themeSelect.value); } catch (e) { /* 저장소 사용 불가 */ }
+});
+
 // ---------- 브라우저 저장 (서버가 없을 때) ----------
 
 const LS_DATA = 'safety.data';

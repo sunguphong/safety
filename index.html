@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>안전보건 입찰 평가</title>
 <link rel="stylesheet" href="style.css">
+<script>
+  // 저장된 화면 테마를 그리기 전에 적용 (깜빡임 방지)
+  try { var t = localStorage.getItem('safety.theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
 </head>
 <body class="locked">
 <div id="login-gate" hidden>
@@ -18,8 +22,19 @@
 </div>
 <div class="container">
   <header>
-    <h1>안전보건 입찰 평가표</h1>
-    <p class="subtitle">업체별 D-Safe점수와 입찰금액을 입력하면 나머지 항목이 자동 계산됩니다.</p>
+    <div class="header-text">
+      <h1>안전보건 입찰 평가표</h1>
+      <p class="subtitle">업체별 D-Safe점수와 입찰금액을 입력하면 나머지 항목이 자동 계산됩니다.</p>
+    </div>
+    <label class="theme-picker">🎨 화면 테마
+      <select id="theme-select">
+        <option value="">기본</option>
+        <option value="white">화이트</option>
+        <option value="sepia">세피아</option>
+        <option value="dark">다크</option>
+        <option value="navy">네이비</option>
+      </select>
+    </label>
   </header>
 
   <div class="toolbar">
