@@ -254,6 +254,10 @@ h1 { font-size: 24px; margin-bottom: 4px; }
   cursor: pointer;
 }
 .saved-del:hover { background: var(--danger-soft); color: var(--hl); }
+.btn-shared { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+.btn-shared:hover { background: var(--hover); }
+.header-actions { display: flex; align-items: center; gap: 10px; }
+.btn-manual { text-decoration: none; font-size: 13px; padding: 5px 12px; white-space: nowrap; }
 
 .sync-status {
   margin-left: auto;

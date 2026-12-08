@@ -375,6 +375,7 @@ function requirePassword() {
 }
 
 async function init() {
+  await loadShared();
   try {
     const res = await fetch('/api/data');
     if (!res.ok) throw new Error(res.status);
@@ -492,10 +493,37 @@ let renderSeq = 0;
 // 버튼 목록을 한 번에 다시 그림 (지우기와 그리기 사이에 await 이 없어야 중복이 안 생김)
 let scenarioItems = [];   // 저장 창에서 덮어쓸 대상 목록으로 사용
 
+// 공유 저장본: 사이트에 함께 올라가는 shared-scenarios.json — 어느 PC·브라우저에서 접속해도 보입니다 (읽기 전용).
+const SHARED_FILE = 'shared-scenarios.json';
+let sharedItems = [];
+
+async function loadShared() {
+  try {
+    const res = await fetch(SHARED_FILE, { cache: 'no-cache' });
+    if (!res.ok) return;
+    sharedItems = parseImportData(await res.json(), SHARED_FILE);
+  } catch (e) { sharedItems = []; }
+}
+
+function makeSharedBtn(item) {
+  const b = document.createElement('button');
+  b.className = 'btn btn-shared';
+  b.textContent = '📌 ' + item.name + ' 불러오기';
+  b.title = '공유 저장본 — 모든 PC에서 보입니다';
+  b.addEventListener('click', () => {
+    if (!confirm(`${whoseData()} 공유 저장본 "${item.name}" 으로 바뀝니다. 계속할까요?`)) return;
+    renderRows(item.rows);
+    scheduleSave();
+    setStatus(`"${item.name}" 불러옴`, 'saved');
+  });
+  return b;
+}
+
 function renderScenarioButtons(items) {
   scenarioItems = items;
   sampleBox.innerHTML = '';
   SAMPLES.forEach(s => sampleBox.appendChild(makeSampleBtn(s)));
+  sharedItems.forEach(it => sampleBox.appendChild(makeSharedBtn(it)));
   items.forEach(it => sampleBox.appendChild(makeSavedBtn(it)));
 }
 

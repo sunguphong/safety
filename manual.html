@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>사용자 매뉴얼 - 안전보건 입찰 평가표</title>
+<link rel="stylesheet" href="style.css">
+<script>
+  try { var t = localStorage.getItem('safety.theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<style>
+  .manual { max-width: 960px; margin: 0 auto; line-height: 1.75; }
+  .manual header { align-items: center; }
+  .manual nav { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px 20px; margin-bottom: 20px; }
+  .manual nav ol { margin-left: 20px; columns: 2; column-gap: 32px; }
+  .manual nav a { color: var(--accent); text-decoration: none; }
+  .manual nav a:hover { text-decoration: underline; }
+  .manual section { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 18px 22px; margin-bottom: 16px; }
+  .manual h2 { font-size: 18px; margin-bottom: 10px; color: var(--accent); }
+  .manual h3 { font-size: 15px; margin: 12px 0 4px; }
+  .manual ul, .manual ol { margin-left: 22px; }
+  .manual p { margin-bottom: 6px; }
+  .manual kbd, .manual .ui {
+    display: inline-block; padding: 0 6px; border: 1px solid var(--border); border-radius: 4px;
+    background: var(--surface-2); font-size: 13px; font-family: inherit; white-space: nowrap;
+  }
+  .manual table { border-collapse: collapse; margin: 6px 0 10px; font-size: 14px; width: auto; min-width: 0; }
+  .manual th, .manual td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; white-space: normal; }
+  .manual th { background: var(--head-bg); color: var(--head-text); }
+  .manual .tip { background: var(--accent-soft); border-left: 4px solid var(--accent); padding: 8px 12px; border-radius: 4px; margin: 8px 0; font-size: 14px; }
+  .manual .top-link { font-size: 13px; float: right; color: var(--muted); text-decoration: none; }
+  @media print {
+    body { padding: 0; }
+    .manual nav, .manual .no-print, .manual .top-link { display: none; }
+    .manual section { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="manual">
+  <header>
+    <div class="header-text">
+      <h1>📖 사용자 매뉴얼</h1>
+      <p class="subtitle">안전보건 입찰 평가표 사용 방법</p>
+    </div>
+    <span class="no-print" style="display:flex;gap:8px">
+      <button class="btn" onclick="window.print()">🖨 인쇄</button>
+      <a class="btn btn-primary" href="index.html" style="text-decoration:none">← 평가표로 돌아가기</a>
+    </span>
+  </header>
+
+  <nav>
+    <b>목차</b>
+    <ol>
+      <li><a href="#s1">처음 시작하기</a></li>
+      <li><a href="#s2">업체 데이터 입력</a></li>
+      <li><a href="#s3">자동 계산 항목</a></li>
+      <li><a href="#s4">입찰순위와 비고</a></li>
+      <li><a href="#s5">이미지에서 불러오기</a></li>
+      <li><a href="#s6">현재 상태 저장 / 불러오기</a></li>
+      <li><a href="#s7">내보내기 / 파일에서 불러오기</a></li>
+      <li><a href="#s8">예시 데이터</a></li>
+      <li><a href="#s9">화면 테마</a></li>
+      <li><a href="#s10">자주 묻는 질문</a></li>
+    </ol>
+  </nav>
+
+  <section id="s1">
+    <a class="top-link" href="#">▲ 맨 위</a>
+    <h2>1. 처음 시작하기</h2>
+    <ol>
+      <li>웹사이트에 접속해 비밀번호를 입력하고 <span class="ui">들어가기</span>를 누릅니다.</li>
+      <li>표에 업체별 <b>D-Safe점수</b>와 <b>입찰금액</b>을 입력하면 나머지 항목이 바로 계산됩니다.</li>
+      <li>입력한 내용은 자동으로 저장되어, 같은 브라우저로 다시 접속하면 그대로 남아 있습니다.</li>
+    </ol>
+    <div class="tip">웹사이트에서 입력한 데이터는 <b>지금 사용하는 브라우저에만</b> 저장됩니다. 다른 PC로 옮기려면 <a href="#s7">내보내기</a>를 사용하세요.
+      공동 편집 서버(<code>node server.js</code>)로 접속한 경우에는 모든 접속자가 같은 데이터를 함께 봅니다.</div>
+  </section>
+
+  <section id="s2">
+    <a class="top-link" href="#">▲ 맨 위</a>
+    <h2>2. 업체 데이터 입력</h2>
+    <ul>
+      <li><span class="ui">+ 업체 추가</span> : 표 아래에 빈 행을 하나 추가합니다.</li>
+      <li>행 오른쪽 끝 <span class="ui">✕</span> : 해당 업체 행을 삭제합니다.</li>
+    </ul>
+    <table>
+      <tr><th>입력 칸</th><th>설명</th></tr>
+      <tr><td>참여업체</td><td>업체 코드 등 구분값</td></tr>
+      <tr><td>업체명</td><td>업체 이름</td></tr>
+      <tr><td>업체수준</td><td>상 / 중 / 하 — D-Safe점수가 없을 때 자동 계산 기준</td></tr>
+      <tr><td>D-Safe점수</td><td>업체의 D-Safe 점수 (비워 두면 업체수준으로 자동 계산)</td></tr>
+      <tr><td>안전Hurdle(가감점)</td><td>가점·감점 (예: 1, -1)</td></tr>
+      <tr><td>입찰금액</td><td>숫자만 입력하면 자동으로 천 단위 쉼표 표시. <b>비워 두면 미참여</b> 처리</td></tr>
+      <tr><td>비고</td><td>자유 메모 (자동 표시 문구와 함께 보입니다)</td></tr>
+    </table>
+  </section>
+
+  <section id="s3">
+    <a class="top-link" href="#">▲ 맨 위</a>
+    <h2>3. 자동 계산 항목</h2>
+    <table>
+      <tr><th>항목</th><th>계산식</th></tr>
+      <tr><td>환산</td><td>20 × (D-Safe점수 ÷ 100)</td></tr>
+      <tr><td>소계 / 안전보건점수</td><td>환산 + 안전Hurdle(가감점)</td></tr>
+      <tr><td>가격점수</td><td>80 × 최저 입찰금액 ÷ 해당 업체 입찰금액</td></tr>
+      <tr><td>종합평가결과</td><td>가격점수 + 안전보건점수</td></tr>
+    </table>
+    <h3>D-Safe점수가 없는 업체 (D-safe 자동계산점수)</h3>
+    <ul>
+      <li>업체수준 <b>상</b> = 입력된 D-Safe점수 중 최고점, <b>중</b> = 평균점, <b>하</b> = 최하점</li>
+      <li>입찰 미참여 업체의 점수는 계산에서 제외합니다.</li>
+      <li>계산된 점수는 <b>소수 첫째 자리에서 반올림</b>해 이후 계산에 사용하며, 표의 <span class="ui">D-safe 자동계산점수</span> 열에 표시됩니다.</li>
+    </ul>
+  </section>
+
+  <section id="s4">
+    <a class="top-link" href="#">▲ 맨 위</a>
+    <h2>4. 입찰순위와 비고</h2>
+    <ul>
+      <li><b>입찰순위</b>는 종합평가결과가 높은 순입니다. 종합평가결과가 동점(소수 첫째 자리 기준)이면 <b>가격점수가 높은 업체</b>가 앞 순위입니다.</li>
+      <li>비고에는 다음 문구가 자동으로 표시됩니다.
+        <ul>
+          <li><b>★최적입찰선정업체</b> : 입찰순위 1위 업체</li>
+          <li><b>최저가 업체</b> : 입찰금액이 가장 낮은 업체 (참여업체 2곳 이상일 때)</li>
+          <li><b>종평 동점</b> : 종합평가결과가 같은 업체들</li>
+        </ul>
+      </li>
+    </ul>
+  </section>
+
+  <section id="s5">
+    <a class="top-link" href="#">▲ 맨 위</a>
+    <h2>5. 이미지에서 불러오기</h2>
+    <p>표를 캡처한 이미지에서 글자를 읽어(OCR) 업체 데이터를 등록합니다.</p>
+    <ol>
+      <li>다음 중 한 가지 방법으로 이미지를 넣습니다.
+        <ul>
+          <li><span class="ui">🖼 이미지에서 불러오기</span> 버튼으로 파일 선택</li>
+          <li>화면 캡처 후 평가표 화면에서 <kbd>Ctrl</kbd>+<kbd>V</kbd></li>
+          <li>이미지 파일을 화면에 끌어다 놓기</li>
+        </ul>
+      </li>
+      <li>인식이 끝나면 미리보기 표에서 값을 확인하고 틀린 부분을 고칩니다. 필요 없는 행은 <span class="ui">✕</span>, 빠진 행은 <span class="ui">+ 행 추가</span>.</li>
+      <li><span class="ui">기존 표에 추가</span> 또는 <span class="ui">표 전체 교체</span>를 누릅니다.</li>
+    </ol>
+    <div class="tip">이미지는 브라우저 안에서만 처리되고 외부로 전송되지 않습니다. 처음 사용할 때 인식 엔진을 내려받느라 시간이 조금 걸립니다. 선명한 화면 캡처일수록 정확합니다.</div>
+  </section>
+
+  <section id="s6">
+    <a class="top-link" href="#">▲ 맨 위</a>
+    <h2>6. 현재 상태 저장 / 불러오기</h2>
+    <ol>
+      <li><span class="ui">💾 현재 상태 저장</span>을 누릅니다.</li>
+      <li>저장 창에서 선택합니다.
+        <ul>
+          <li><b>새로 저장</b> : 이름을 입력 (<kbd>Enter</kbd> 로 바로 저장, <kbd>Esc</kbd> 로 닫기)</li>
+          <li><b>기존 저장본에 덮어쓰기</b> : 목록에서 고르면 확인 후 현재 표 내용으로 바뀝니다.</li>
+        </ul>
+      </li>
+      <li>저장본은 도구 모음에 <span class="ui">이름 불러오기</span> 버튼으로 나타납니다. 누르면 표가 그 내용으로 바뀌고, 옆의 <span class="ui">✕</span>로 저장본을 삭제합니다.</li>
+    </ol>
+    <h3>📌 공유 저장본</h3>
+    <p>파란색 <span class="ui">📌 이름 불러오기</span> 버튼은 사이트에 함께 올라간 <b>공유 저장본</b>으로, <b>누가 어느 PC에서 접속해도</b> 보입니다 (읽기 전용, 삭제 버튼 없음).
+      내 저장본을 공유하려면 <a href="#s7">📤 내보내기</a>로 받은 파일을 사이트 관리자에게 전달해 <code>shared-scenarios.json</code>에 등록합니다.</p>
+  </section>
+
+  <section id="s7">
+    <a class="top-link" href="#">▲ 맨 위</a>
+    <h2>7. 내보내기 / 파일에서 불러오기</h2>
+    <h3>📤 저장본 내보내기</h3>
+    <ol>
+      <li><span class="ui">📤 저장본 내보내기</span>를 누르고 내보낼 저장본을 체크합니다 (<b>전체 선택</b> 가능).</li>
+      <li><span class="ui">내보내기</span>를 누르면 <code>.json</code> 파일이 내려받아집니다.</li>
+    </ol>
+    <h3>📥 파일에서 불러오기</h3>
+    <ol>
+      <li><span class="ui">📥 파일에서 불러오기</span>로 내보낸 <code>.json</code> 파일을 선택합니다.</li>
+      <li>같은 이름의 저장본이 있으면 <b>덮어쓰기</b> 또는 <b>이름 뒤에 번호를 붙여 따로 저장</b> 중 고릅니다.</li>
+      <li>등록된 저장본의 <span class="ui">불러오기</span> 버튼을 눌러 표에 반영합니다.</li>
+    </ol>
+    <div class="tip">다른 PC·브라우저로 데이터를 옮기거나, 백업해 둘 때 사용하세요.</div>
+  </section>
+
+  <section id="s8">
+    <a class="top-link" href="#">▲ 맨 위</a>
+    <h2>8. 예시 데이터</h2>
+    <ul>
+      <li><span class="ui">예시 데이터 불러오기</span> : 일반적인 평가 예시</li>
+      <li><span class="ui">동점 예시 불러오기</span> : 종합평가결과가 동점이어서 가격점수로 순위가 갈리는 예시</li>
+    </ul>
+    <p>예시를 불러오면 현재 표 내용이 바뀌므로, 필요하면 먼저 <a href="#s6">저장</a>해 두세요.</p>
+  </section>
+
+  <section id="s9">
+    <a class="top-link" href="#">▲ 맨 위</a>
+    <h2>9. 화면 테마</h2>
+    <p>오른쪽 위 <span class="ui">🎨 화면 테마</span>에서 기본 / 화이트 / 세피아 / 다크 / 네이비 중 고릅니다. 선택은 브라우저마다 따로 기억됩니다.</p>
+  </section>
+
+  <section id="s10">
+    <a class="top-link" href="#">▲ 맨 위</a>
+    <h2>10. 자주 묻는 질문</h2>
+    <h3>Q. 다른 PC에서 접속했더니 데이터가 없어요.</h3>
+    <p>웹사이트 모드는 브라우저마다 따로 저장됩니다. 원래 PC에서 <a href="#s7">내보내기</a> 한 파일을 새 PC에서 불러오세요.</p>
+    <h3>Q. 업체가 미참여로 표시돼요.</h3>
+    <p>입찰금액이 비어 있으면 미참여로 처리됩니다. 입찰금액을 입력하세요.</p>
+    <h3>Q. D-safe 자동계산점수가 예상과 달라요.</h3>
+    <p>미참여 업체의 점수는 빼고 계산하며, 결과를 소수 첫째 자리에서 반올림합니다. 직접 입력한 D-Safe점수만 계산에 쓰입니다.</p>
+    <h3>Q. 사이트가 바뀌지 않아요.</h3>
+    <p><kbd>Ctrl</kbd>+<kbd>F5</kbd>로 새로고침하세요.</p>
+  </section>
+</div>
+</body>
+</html>
