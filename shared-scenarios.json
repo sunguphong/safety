@@ -1,5 +1,66 @@
 {
-  "type": "safety-scenarios",
-  "version": 1,
-  "items": []
+ "type": "safety-scenarios",
+ "version": 1,
+ "items": [
+  {
+   "name": "11/12_최적입찰제 랭킹기준변경 테스트-1",
+   "savedAt": "2026-11-12T01:00:21.770Z",
+   "rows": [
+    {
+     "code": "100358",
+     "name": "에스엘이엠씨(주)",
+     "level": "상",
+     "dsafe": "79.7",
+     "hurdle": "1",
+     "bid": "18500000",
+     "note": ""
+    },
+    {
+     "code": "113715",
+     "name": "(주)경포",
+     "level": "중",
+     "dsafe": "77.6",
+     "hurdle": "",
+     "bid": "17900000",
+     "note": ""
+    },
+    {
+     "code": "104400",
+     "name": "(주)도원테크",
+     "level": "하",
+     "dsafe": "75.9",
+     "hurdle": "-1",
+     "bid": "",
+     "note": ""
+    },
+    {
+     "code": "109457",
+     "name": " 주식회사 오에스엘이엔지",
+     "level": "하",
+     "dsafe": "",
+     "hurdle": "-1",
+     "bid": "18700000",
+     "note": ""
+    },
+    {
+     "code": "109249",
+     "name": "(주) 혜인",
+     "level": "중",
+     "dsafe": "",
+     "hurdle": "",
+     "bid": "18200000",
+     "note": ""
+    },
+    {
+     "code": "112437",
+     "name": "(주)리트코이엔에스",
+     "level": "상",
+     "dsafe": "",
+     "hurdle": "1",
+     "bid": "18220000",
+     "note": ""
+    }
+   ]
+  }
+ ]
 }
