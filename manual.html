@@ -45,7 +45,8 @@
     </div>
     <span class="no-print" style="display:flex;gap:8px">
       <button class="btn" onclick="window.print()">🖨 인쇄</button>
-      <a class="btn btn-primary" href="index.html" style="text-decoration:none">← 평가표로 돌아가기</a>
+      <a class="btn btn-primary" href="index.html" style="text-decoration:none"
+         onclick="if (history.length > 1 && document.referrer.indexOf(location.origin) === 0) { history.back(); return false; }">← 평가표로 돌아가기</a>
     </span>
   </header>
 
